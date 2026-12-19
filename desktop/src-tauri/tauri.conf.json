@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BrokerPro",
+  "version": "1.0.0",
+  "identifier": "uz.nsb.lottizimi",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "BrokerPro",
+        "url": "https://tenderpro.nsb.uz",
+        "width": 1500,
+        "height": 900,
+        "minWidth": 1000,
+        "minHeight": 600,
+        "maximized": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["Russian", "English"] } }
+  }
+}

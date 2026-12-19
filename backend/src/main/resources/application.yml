@@ -1,0 +1,32 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: lot-tizimi
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/lot_tizimi}
+    username: ${DB_USER:nsb}
+    password: ${DB_PASS:nsb}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: Asia/Tashkent
+  flyway:
+    enabled: true
+  jackson:
+    time-zone: Asia/Tashkent
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  jwt-secret: ${JWT_SECRET:change-me-please-change-me-please-change-me-32}
+  jwt-hours: 240
+  tz: Asia/Tashkent
+  admin-password: ${ADMIN_PASSWORD:admin123}
+  scheduler-enabled: ${SCHEDULER_ENABLED:true}
+logging:
+  level:
+    uz.nsb: INFO

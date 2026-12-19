@@ -1,0 +1,6 @@
+**/node_modules
+**/target
+frontend/dist
+desktop
+import/dump/*.json
+.git

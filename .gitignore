@@ -1,0 +1,10 @@
+node_modules/
+target/
+backend/src/main/resources/static/
+frontend/dist/
+desktop/src-tauri/target/
+desktop/node_modules/
+import/dump/*.json
+.env
+*.log
+import/dump/*.sql

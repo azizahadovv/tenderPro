@@ -1,0 +1,37 @@
+# BrokerPro — VPS'da ishga tushirish:  docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lot_tizimi
+      POSTGRES_USER: nsb
+      POSTGRES_PASSWORD: ${DB_PASS:-nsb_secret_2026}
+      TZ: Asia/Tashkent
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./import/dump:/import:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nsb -d lot_tizimi"]
+      interval: 5s
+      retries: 20
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/lot_tizimi
+      DB_USER: nsb
+      DB_PASS: ${DB_PASS:-nsb_secret_2026}
+      JWT_SECRET: ${JWT_SECRET:-o'zgartiring-32-belgidan-uzun-maxfiy-kalit-2026}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      TZ: Asia/Tashkent
+      JAVA_OPTS: -Xmx512m
+    ports:
+      - "${APP_PORT:-8090}:8080"
+volumes:
+  pgdata:
